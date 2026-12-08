@@ -5,11 +5,13 @@
         root.$kuaiblog = factory();
     }
 })(typeof self !== 'undefined' ? self : this, function () {
+    /** @type {import('kuaiblog').KuaiBlogConfig} */
     return {
         // 1. Site Metadata
         title: 'KuaiBlog',
         description: 'A Geek-Dark & Pastel-Light Docsify blog engine with rich media and visualization support.',
-        siteUrl: 'https://example.com/',
+        // Leave empty to auto-detect from a root CNAME file, or set e.g. 'https://yourdomain.com/'
+        siteUrl: '',
 
         // 2. Content Directory (where your Markdown articles are stored)
         contentDir: 'posts',
@@ -28,7 +30,7 @@
             depth: 6
         },
 
-        // 5. Private Folder Lock (client-side folder password gate)
+        // 5. Private Folder Lock (client-side folder password gate; deterrence only, not encryption)
         auth: {
             enable: false,
             lockedDirKeyword: 'Private',
@@ -53,7 +55,7 @@
             outputFile: 'feed.xml',
             maxItems: 30,
             language: 'zh-CN',
-            excludeDirs: ['Private', '🔒个人创作']
+            excludeDirs: ['Private']
         }
     };
 });

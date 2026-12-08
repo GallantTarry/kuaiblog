@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@1,400;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@1,400;1,600&display=swap');
 /* ====== 1. 极客暗黑模式 (默认) ：深空毛玻璃与翠绿流光 ====== */
 .tk-home {
     --tk-title-grad: linear-gradient(135deg, #f4f4f5 0%, #10b981 100%);

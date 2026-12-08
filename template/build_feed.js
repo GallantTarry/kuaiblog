@@ -2,6 +2,18 @@ const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
 
+function normalizeRelDir(dir) {
+    const cleaned = String(dir || 'posts')
+        .replace(/\\/g, '/')
+        .replace(/^(\.\/)+/, '')
+        .replace(/\/+$/, '');
+    return cleaned || 'posts';
+}
+
+function sortNames(names) {
+    return names.slice().sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+}
+
 const configPath = path.resolve(process.cwd(), 'kuaiblog.config.js');
 const config = fs.existsSync(configPath) ? require(configPath) : {};
 const rssCfg = config.rss || {};
@@ -11,17 +23,20 @@ if (rssCfg.enable === false) {
     process.exit(0);
 }
 
-const targetDir = config.contentDir || 'posts';
+const targetDir = normalizeRelDir(config.contentDir || 'posts');
 const outputFile = rssCfg.outputFile || 'feed.xml';
 const siteTitle = config.title || 'KuaiBlog';
 const siteDesc = config.description || '';
 const maxItems = rssCfg.maxItems || 30;
 const language = rssCfg.language || 'zh-CN';
-const excludeDirs = Array.isArray(rssCfg.excludeDirs) ? rssCfg.excludeDirs : ['Private', '🔒个人创作'];
+const excludeDirs = Array.isArray(rssCfg.excludeDirs) ? rssCfg.excludeDirs : ['Private'];
 
-let siteUrl = config.siteUrl || '';
+let siteUrl = typeof config.siteUrl === 'string' ? config.siteUrl.trim() : '';
 if (!siteUrl && fs.existsSync('CNAME')) {
-    siteUrl = 'https://' + fs.readFileSync('CNAME', 'utf-8').trim() + '/';
+    const cname = fs.readFileSync('CNAME', 'utf-8').trim();
+    if (cname) {
+        siteUrl = /^https?:\/\//i.test(cname) ? cname : 'https://' + cname;
+    }
 }
 if (!siteUrl) {
     siteUrl = 'https://example.com/';
@@ -38,13 +53,13 @@ function xmlEscape(s) {
 
 function collectMd(dir, list = []) {
     if (!fs.existsSync(dir)) return list;
-    fs.readdirSync(dir).forEach(name => {
+    sortNames(fs.readdirSync(dir)).forEach(name => {
         if (name.startsWith('.')) return;
         const full = path.join(dir, name);
         if (fs.statSync(full).isDirectory()) {
             if (excludeDirs.includes(name)) return;
             collectMd(full, list);
-        } else if (name.endsWith('.md')) {
+        } else if (/\.md$/i.test(name)) {
             list.push(full.replace(/\\/g, '/'));
         }
     });
@@ -55,7 +70,7 @@ function gitFirstCommitDates() {
     const map = new Map();
     try {
         const out = execFileSync(
-            'git', ['-c', 'core.quotepath=false', 'log', '--name-only', '--format=@@%aI', '--', targetDir],
+            'git', ['-c', 'core.quotepath=false', 'log', '--relative', '--name-only', '--format=@@%aI', '--', targetDir],
             { encoding: 'utf-8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }
         );
         let date = null;
@@ -95,34 +110,42 @@ function extractTitle(text, fallback) {
 
 console.log(`[KuaiBlog] Generating ${outputFile}...`);
 const dates = gitFirstCommitDates();
+const targetPrefix = targetDir + '/';
 const items = collectMd(targetDir).map(file => {
     const content = fs.readFileSync(file, 'utf-8');
     const dt = new Date(dates.get(file) || fs.statSync(file).mtime);
     const encoded = file.split('/').map(encodeURIComponent).join('/');
+    const innerRel = file.startsWith(targetPrefix) ? file.slice(targetPrefix.length) : file;
+    const innerParts = innerRel.split('/');
+    const category = innerParts.length > 1 ? innerParts[0] : '';
     return {
-        title: extractTitle(content, path.basename(file, '.md')),
+        title: extractTitle(content, path.basename(file, path.extname(file))),
         link: `${siteUrl}#/${encoded}`,
         date: dt,
         desc: summarize(content),
-        category: file.split('/')[1] || ''
+        category
     };
 }).sort((a, b) => b.date - a.date).slice(0, maxItems);
 
 const lastBuild = items.length ? items[0].date : new Date();
+const safeSiteUrl = xmlEscape(siteUrl);
+const safeSelfUrl = xmlEscape(`${siteUrl}${outputFile.replace(/^\/+/, '')}`);
+const safeIconUrl = xmlEscape(`${siteUrl}favicon/favicon-96x96.png`);
+
 const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     '  <channel>',
     `    <title>${xmlEscape(siteTitle)}</title>`,
-    `    <link>${siteUrl}</link>`,
+    `    <link>${safeSiteUrl}</link>`,
     `    <description>${xmlEscape(siteDesc)}</description>`,
     `    <language>${xmlEscape(language)}</language>`,
     `    <lastBuildDate>${lastBuild.toUTCString()}</lastBuildDate>`,
-    `    <atom:link href="${siteUrl}${outputFile}" rel="self" type="application/rss+xml"/>`,
+    `    <atom:link href="${safeSelfUrl}" rel="self" type="application/rss+xml"/>`,
     '    <image>',
-    `      <url>${siteUrl}favicon/favicon-96x96.png</url>`,
+    `      <url>${safeIconUrl}</url>`,
     `      <title>${xmlEscape(siteTitle)}</title>`,
-    `      <link>${siteUrl}</link>`,
+    `      <link>${safeSiteUrl}</link>`,
     '      <width>96</width>',
     '      <height>96</height>',
     '    </image>',
@@ -142,4 +165,4 @@ const xml = [
 ].join('\n');
 
 fs.writeFileSync(outputFile, xml, 'utf-8');
-console.log(`[KuaiBlog] Generated ${outputFile} with ${items.length} recent articles.`);
+console.log(`[KuaiBlog] Updated ${outputFile} (${items.length} items).`);

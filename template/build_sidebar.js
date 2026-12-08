@@ -2,10 +2,22 @@ const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
+function normalizeRelDir(dir) {
+    const cleaned = String(dir || 'posts')
+        .replace(/\\/g, '/')
+        .replace(/^(\.\/)+/, '')
+        .replace(/\/+$/, '');
+    return cleaned || 'posts';
+}
+
+function sortNames(names) {
+    return names.slice().sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+}
+
 const configPath = path.resolve(process.cwd(), 'kuaiblog.config.js');
 const config = fs.existsSync(configPath) ? require(configPath) : {};
 
-const targetDir = config.contentDir || 'posts';
+const targetDir = normalizeRelDir(config.contentDir || 'posts');
 const outputFile = '_sidebar.md';
 const versionFile = path.join('js', 'search-version.js');
 const homeLabel = config.homeLabel || 'Home';
@@ -15,9 +27,9 @@ let sidebarContent = `* ${homeLabel}\n  * [README](${homeFile})\n`;
 const hashEntries = [];
 
 function generateSidebar(dir, level = 0) {
-    if (!fs.existsSync(dir)) return;
-
-    const files = fs.readdirSync(dir);
+    if (!fs.existsSync(dir)) return '';
+    let chunk = '';
+    const files = sortNames(fs.readdirSync(dir));
 
     files.forEach(file => {
         if (file.startsWith('.')) return;
@@ -27,17 +39,21 @@ function generateSidebar(dir, level = 0) {
         const indent = '  '.repeat(level);
 
         if (stat.isDirectory()) {
-            sidebarContent += `${indent}* ${file}\n`;
-            generateSidebar(fullPath, level + 1);
-        } else if (file.endsWith('.md')) {
+            const subChunk = generateSidebar(fullPath, level + 1);
+            if (subChunk) {
+                chunk += `${indent}* ${file}\n${subChunk}`;
+            }
+        } else if (/\.md$/i.test(file)) {
             const fileNameWithoutExt = file.replace(/\.md$/i, '');
             const urlPath = fullPath.replace(/\\/g, '/');
             const encodedUrlPath = urlPath.split('/').map(part => encodeURIComponent(part)).join('/');
 
-            sidebarContent += `${indent}  * [${fileNameWithoutExt}](${encodedUrlPath})\n`;
+            chunk += `${indent}  * [${fileNameWithoutExt}](${encodedUrlPath})\n`;
             hashEntries.push({ path: urlPath, data: fs.readFileSync(fullPath) });
         }
     });
+
+    return chunk;
 }
 
 function buildSearchVersion(entries) {
@@ -55,7 +71,7 @@ function buildSearchVersion(entries) {
 }
 
 console.log(`[KuaiBlog] Scanning directory "${targetDir}"...`);
-generateSidebar(targetDir);
+sidebarContent += generateSidebar(targetDir);
 if (fs.existsSync(homeFile)) {
     hashEntries.push({ path: homeFile, data: fs.readFileSync(homeFile) });
 }
@@ -64,4 +80,4 @@ const searchVersion = buildSearchVersion(hashEntries);
 fs.writeFileSync(outputFile, sidebarContent, 'utf-8');
 fs.mkdirSync(path.dirname(versionFile), { recursive: true });
 fs.writeFileSync(versionFile, `window.__SEARCH_VERSION__ = ${JSON.stringify(searchVersion)};\n`, 'utf-8');
-console.log(`[KuaiBlog] Generated ${outputFile} and updated search fingerprint to ${searchVersion} (${hashEntries.length} files).`);
+console.log(`[KuaiBlog] Updated ${outputFile} and js/search-version.js (fingerprint: ${searchVersion}, files: ${hashEntries.length}).`);

@@ -53,8 +53,9 @@ Embed video, audio, and zoomable images in Markdown:
 ```
 
 ```markdown
-<!-- Standard Markdown Image (resolved relative to the current .md file depth) -->
-![Sample Image](../../media/the_birthday.jpg)
+<!-- Standard Markdown Image (resolved relative to the current .md file depth:
+     use ../media/ for posts/*.md, or ../../media/ for posts/<category>/*.md) -->
+![Sample Image](../media/sample.jpg)
 ```
 
 ## 5. Responsive Tables

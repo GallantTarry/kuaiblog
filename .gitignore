@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# IDE & Editor
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs & Package artifacts
+*.log
+npm-debug.log*
+*.tgz
+
+# Local test temp directories
+.tmp/
+tmp/
