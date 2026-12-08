@@ -239,6 +239,8 @@ module.exports = {
 };
 ```
 
+> **Security Notice (Client-Side Lock Only):** The Private Folder Lock runs entirely in the browser with the password stored in plain text inside `kuaiblog.config.js`. It only deters casual visitors and does not provide real encryption or server-side access control—**please do not place truly private or sensitive information** in locked folders.
+
 ---
 
 ## Built-In Features & Recommended Markdown Syntax
