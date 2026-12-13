@@ -1,0 +1,297 @@
+/* ========================================================= */
+/* ====== 14. Pastel Aurora Light Theme (body.theme-light) ====== */
+/* ========================================================= */
+body.theme-light {
+    --theme-color: #ec4899;
+    --bg-body: #fdf8f5;
+    --bg-sidebar: rgba(255, 248, 252, 0.62);
+    --bg-card: rgba(255, 250, 248, 0.65);
+    --border-color: rgba(244, 114, 182, 0.22);
+    --text-title: #2e1065;
+    --text-main: #3b3054;
+    --text-muted: #7e6f9a;
+
+    background-color: #fdf8f5 !important;
+    color: var(--text-main) !important;
+}
+
+/* Fixed pseudo-element backdrop replaces background-attachment: fixed on body to avoid per-frame repaints */
+body.theme-light::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #fdf8f5;
+    background-image:
+            radial-gradient(at 8% 12%, rgba(251, 182, 206, 0.78) 0px, transparent 48%),
+            radial-gradient(at 90% 10%, rgba(165, 243, 252, 0.78) 0px, transparent 48%),
+            radial-gradient(at 50% 45%, rgba(254, 215, 170, 0.65) 0px, transparent 52%),
+            radial-gradient(at 85% 88%, rgba(216, 180, 254, 0.78) 0px, transparent 48%),
+            radial-gradient(at 15% 85%, rgba(167, 243, 208, 0.72) 0px, transparent 48%);
+}
+
+/* 1. Light Theme Floating Toggle Button */
+body.theme-light .sidebar-toggle {
+    background: linear-gradient(135deg, rgba(255, 240, 248, 0.85), rgba(238, 242, 255, 0.85)) !important;
+    border: 1px solid rgba(244, 114, 182, 0.4) !important;
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.25) !important;
+}
+body.theme-light .sidebar-toggle::after {
+    background: linear-gradient(135deg, #f472b6, #a78bfa, #38bdf8) !important;
+    box-shadow: 0 0 10px rgba(244, 114, 182, 0.6) !important;
+}
+
+/* 2. Light Theme Sidebar */
+body.theme-light .sidebar {
+    background: linear-gradient(180deg, rgba(255, 245, 250, 0.58) 0%, rgba(243, 240, 255, 0.58) 50%, rgba(240, 253, 250, 0.58) 100%) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border-right: 1px solid rgba(244, 114, 182, 0.22) !important;
+    box-shadow: 4px 0 30px rgba(167, 139, 250, 0.12) !important;
+}
+body.theme-light .sidebar h1 .reboot-trigger {
+    background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: 0 4px 16px rgba(236, 72, 153, 0.25) !important;
+}
+body.theme-light .sidebar-nav > ul > li {
+    color: #4c1d95 !important;
+}
+body.theme-light .sidebar-nav > ul > li:hover {
+    color: #db2777 !important;
+    text-shadow: 0 0 8px rgba(244, 114, 182, 0.3) !important;
+}
+body.theme-light .sidebar-nav ul li a {
+    color: #6d597a !important;
+}
+body.theme-light .sidebar-nav ul li a:hover {
+    background: linear-gradient(135deg, rgba(251, 207, 232, 0.65), rgba(221, 214, 254, 0.65)) !important;
+    color: #be185d !important;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.14) !important;
+}
+body.theme-light .sidebar-nav ul li.active > a {
+    color: #be185d !important;
+    background: linear-gradient(90deg, rgba(244, 114, 182, 0.25) 0%, rgba(167, 139, 250, 0.15) 70%, transparent 100%) !important;
+}
+body.theme-light .sidebar-nav ul li.active > a::before {
+    background: linear-gradient(180deg, #f472b6, #a78bfa, #38bdf8) !important;
+    box-shadow: 0 0 12px rgba(244, 114, 182, 0.7) !important;
+}
+body.theme-light .sidebar-nav li.collapse::before,
+body.theme-light .sidebar-nav li.collapse::after,
+body.theme-light .sidebar-nav li.collapse > a::before,
+body.theme-light .sidebar-nav li.collapse > a::after {
+    color: #a78bfa !important;
+}
+
+/* 3. Light Theme Search Box */
+body.theme-light .sidebar .search {
+    border-bottom: 1px solid rgba(244, 114, 182, 0.18) !important;
+}
+body.theme-light .sidebar .search input {
+    background: rgba(255, 250, 253, 0.75) !important;
+    color: #4c1d95 !important;
+    border: 1px solid rgba(192, 132, 252, 0.35) !important;
+}
+body.theme-light .sidebar .search input:focus {
+    border-color: #f472b6 !important;
+    box-shadow: 0 0 14px rgba(244, 114, 182, 0.3) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* 4. Light Theme Article Card (translucent tint without full-page backdrop-filter to keep scrolling and navigation smooth) */
+body.theme-light .markdown-section {
+    background: linear-gradient(145deg, rgba(255, 248, 251, 0.78) 0%, rgba(248, 246, 255, 0.78) 50%, rgba(255, 251, 245, 0.78) 100%) !important;
+    border: 1px solid rgba(244, 114, 182, 0.28) !important;
+    box-shadow: 0 16px 40px rgba(167, 139, 250, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    color: #3b3054 !important;
+}
+body.theme-light .markdown-section h1:first-of-type {
+    background: linear-gradient(135deg, #db2777 0%, #7c3aed 50%, #0891b2 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+body.theme-light .markdown-section h1:first-of-type.has-heading-emoji {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: initial !important;
+}
+body.theme-light .markdown-section h1:first-of-type.has-heading-emoji .tk-h1-text {
+    background: linear-gradient(135deg, #db2777 0%, #7c3aed 50%, #0891b2 100%) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+}
+body.theme-light .markdown-section h2 {
+    color: #4c1d95 !important;
+}
+body.theme-light .markdown-section h3 {
+    color: #0284c7 !important;
+}
+body.theme-light .markdown-section h4 {
+    color: #7c3aed !important;
+}
+body.theme-light .markdown-section p,
+body.theme-light .markdown-section ul > li,
+body.theme-light .markdown-section ol > li {
+    color: #3b3054 !important;
+}
+body.theme-light .markdown-section strong {
+    color: #e11d48 !important;
+}
+body.theme-light .markdown-section em {
+    color: #9333ea !important;
+}
+body.theme-light .markdown-section ul > li::marker {
+    color: #ec4899 !important;
+}
+body.theme-light .markdown-section ol > li::marker {
+    color: #8b5cf6 !important;
+}
+body.theme-light .markdown-section hr {
+    background: linear-gradient(90deg, transparent 0%, rgba(244, 114, 182, 0.45) 22%, rgba(167, 139, 250, 0.6) 50%, rgba(56, 189, 248, 0.45) 78%, transparent 100%);
+}
+
+/* 5. Light Theme Blockquote */
+body.theme-light .markdown-section blockquote {
+    border-left: 4px solid #ec4899 !important;
+    background: linear-gradient(120deg, rgba(252, 231, 243, 0.75) 0%, rgba(237, 233, 254, 0.65) 100%) !important;
+    color: #5b21b6 !important;
+    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.1) !important;
+}
+body.theme-light .markdown-section blockquote p {
+    color: #5b21b6 !important;
+}
+
+/* 6. Light Theme Code Blocks & Pastel Syntax Highlighting */
+body.theme-light .markdown-section code {
+    background-color: rgba(252, 231, 243, 0.8) !important;
+    color: #be185d !important;
+    border: 1px solid rgba(244, 114, 182, 0.3) !important;
+}
+body.theme-light .markdown-section pre {
+    background: linear-gradient(145deg, rgba(245, 243, 255, 0.88) 0%, rgba(253, 242, 248, 0.88) 100%) !important;
+    border: 1px solid rgba(192, 132, 252, 0.3) !important;
+    box-shadow: inset 0 2px 8px rgba(139, 92, 246, 0.08) !important;
+}
+body.theme-light .markdown-section pre code {
+    background-color: transparent !important;
+    border: none !important;
+    color: #3b3054 !important;
+}
+body.theme-light .markdown-section pre .token.comment,
+body.theme-light .markdown-section pre .token.prolog,
+body.theme-light .markdown-section pre .token.doctype {
+    color: #8b7ba8 !important;
+}
+body.theme-light .markdown-section pre .token.keyword,
+body.theme-light .markdown-section pre .token.tag {
+    color: #0284c7 !important;
+}
+body.theme-light .markdown-section pre .token.token-control,
+body.theme-light .markdown-section pre .token.control,
+body.theme-light .markdown-section pre .token.directive,
+body.theme-light .markdown-section pre .token.macro,
+body.theme-light .markdown-section pre .token.atrule {
+    color: #db2777 !important;
+}
+body.theme-light .markdown-section pre .token.token-type,
+body.theme-light .markdown-section pre .token.class-name,
+body.theme-light .markdown-section pre .token.builtin {
+    color: #0d9488 !important;
+}
+body.theme-light .markdown-section pre .token.function,
+body.theme-light .markdown-section pre .token.method,
+body.theme-light .markdown-section pre .token.annotation,
+body.theme-light .markdown-section pre .token.decorator {
+    color: #7c3aed !important;
+}
+body.theme-light .markdown-section pre .token.string,
+body.theme-light .markdown-section pre .token.char,
+body.theme-light .markdown-section pre .token.attr-value {
+    color: #ea580c !important;
+}
+body.theme-light .markdown-section pre .token.number,
+body.theme-light .markdown-section pre .token.boolean,
+body.theme-light .markdown-section pre .token.constant {
+    color: #d97706 !important;
+}
+body.theme-light .markdown-section pre .token.operator {
+    color: #0891b2 !important;
+}
+body.theme-light .markdown-section pre .token.punctuation {
+    color: #6d597a !important;
+}
+body.theme-light .docsify-copy-code-button {
+    background: rgba(255, 245, 250, 0.85) !important;
+    color: #7c3aed !important;
+    border: 1px solid rgba(192, 132, 252, 0.35) !important;
+}
+body.theme-light .docsify-copy-code-button:hover {
+    color: #db2777 !important;
+    border-color: #f472b6 !important;
+}
+
+/* 7. Light Theme Tables */
+body.theme-light .markdown-section table {
+    border: 1px solid rgba(244, 114, 182, 0.25) !important;
+}
+body.theme-light .markdown-section table th {
+    background: linear-gradient(90deg, rgba(251, 207, 232, 0.65) 0%, rgba(221, 214, 254, 0.65) 50%, rgba(186, 230, 253, 0.65) 100%) !important;
+    color: #4c1d95 !important;
+    border-bottom: 1px solid rgba(244, 114, 182, 0.3) !important;
+    border-right: 1px solid rgba(244, 114, 182, 0.2) !important;
+}
+body.theme-light .markdown-section table td {
+    color: #3b3054 !important;
+    border-bottom: 1px solid rgba(244, 114, 182, 0.15) !important;
+    border-right: 1px solid rgba(244, 114, 182, 0.15) !important;
+}
+body.theme-light .markdown-section table tr:nth-child(even) td {
+    background-color: rgba(245, 243, 255, 0.55) !important;
+}
+body.theme-light .markdown-section table tr:nth-child(odd) td {
+    background-color: rgba(255, 248, 252, 0.55) !important;
+}
+body.theme-light .markdown-section table tr:hover td {
+    background-color: rgba(251, 207, 232, 0.45) !important;
+    color: #be185d !important;
+}
+
+/* 8. Light Theme Selection, Copy Success, Search Highlights & Long-Press Halo */
+body.theme-light ::selection,
+body.theme-light::selection {
+    background: rgba(244, 114, 182, 0.28) !important;
+    color: #9d174d !important;
+    text-shadow: none !important;
+}
+body.theme-light ::-moz-selection,
+body.theme-light::-moz-selection {
+    background: rgba(244, 114, 182, 0.28) !important;
+    color: #9d174d !important;
+    text-shadow: none !important;
+}
+body.theme-light .docsify-copy-code-button.success {
+    background: linear-gradient(135deg, rgba(251, 207, 232, 0.85), rgba(221, 214, 254, 0.85)) !important;
+    color: #be185d !important;
+    border-color: #f472b6 !important;
+    box-shadow: 0 2px 10px rgba(236, 72, 153, 0.2) !important;
+}
+body.theme-light .sidebar .search em {
+    color: #db2777 !important;
+    background: rgba(244, 114, 182, 0.2) !important;
+}
+body.theme-light .sidebar-toggle.long-pressing {
+    box-shadow: 0 0 0 6px rgba(244, 114, 182, 0.35), 0 0 24px #ec4899 !important;
+}
+@media screen and (max-width: 768px) {
+    body.theme-light .markdown-section {
+        background: transparent !important;
+        backdrop-filter: none !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+}

@@ -1,0 +1,1103 @@
+/* Default Geek Dark theme and base typography styles */
+:root {
+    /* Primary accent color: muted emerald */
+    --theme-color: #10b981;
+
+    /* Neutral dark palette (Zinc scale) */
+    --bg-body: #09090b; /* Deep canvas background */
+    --bg-sidebar: #121214; /* Slightly elevated sidebar surface */
+    --bg-card: #18181b; /* Article card surface */
+    --border-color: #27272a; /* Subtle divider border */
+
+    /* Eye-friendly text hierarchy */
+    --text-title: #f4f4f5; /* Crisp off-white headings */
+    --text-main: #d4d4d8; /* Soft zinc body prose */
+    --text-muted: #a1a1aa; /* Secondary muted text */
+    /* Body default font stack: native system UI font per platform */
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+
+/* ====== 1. Global Dark Canvas ====== */
+body {
+    background-color: var(--bg-body) !important;
+    color: var(--text-main) !important;
+    font-family: var(--font-sans) !important;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    transform-origin: center center;
+}
+
+/* ========================================================= */
+/* ====== 2. Sidebar: Glassmorphism & Floating Pills ====== */
+/* ========================================================= */
+
+/* --- A. Translucent Glass Panel --- */
+.sidebar {
+    background: rgba(18, 18, 20, 0.65) !important;
+    backdrop-filter: blur(24px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(150%) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+    box-shadow: 4px 0 30px rgba(0, 0, 0, 0.5) !important;
+    padding-top: 40px;
+}
+
+/* --- B. Sidebar Header Title --- */
+.sidebar h1 {
+    font-family: 'Cinzel Decorative', serif !important;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-bottom: 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.sidebar h1 .reboot-trigger {
+    text-decoration: none !important;
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: linear-gradient(135deg, #10b981, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 4px 20px rgba(16, 185, 129, 0.2);
+    transition: all 0.3s ease;
+}
+
+.sidebar h1 .reboot-trigger:hover {
+    text-shadow: 0 4px 25px rgba(16, 185, 129, 0.8);
+    transform: scale(1.05);
+}
+
+@media screen and (max-width: 768px) {
+    .sidebar h1 {
+        font-size: 18px !important;
+        letter-spacing: 1px;
+        margin-bottom: 25px;
+    }
+}
+
+.sidebar h1:hover {
+    text-shadow: 0 4px 25px rgba(16, 185, 129, 0.6);
+    transform: scale(1.02);
+}
+
+.sidebar h1 strong {
+    color: var(--theme-color);
+    text-shadow: 0 2px 15px rgba(16, 185, 129, 0.4);
+}
+
+/* --- C. Subtle Scrollbar --- */
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.sidebar:hover::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* --- D. Top-Level Directory Items --- */
+.sidebar-nav > ul > li {
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    color: rgba(255, 255, 255, 0.95) !important;
+    margin: 20px 16px 8px 16px !important;
+    padding-left: 8px !important;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.sidebar-nav > ul > li:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    transform: translateX(4px);
+}
+
+.sidebar-nav > ul > li > p {
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    color: inherit !important;
+    margin: 0 !important;
+}
+
+.sidebar-nav ul ul {
+    padding-left: 0 !important;
+    margin: 0 !important;
+}
+
+.sidebar-nav ul ul li {
+    padding-left: 0 !important;
+    margin: 0 !important;
+}
+
+/* --- E. Nested File Links --- */
+.sidebar-nav ul li a {
+    color: #a1a1aa !important;
+    font-size: 14.5px !important;
+    font-weight: 500 !important;
+    padding: 10px 16px 10px 8px !important;
+    margin: 4px 16px !important;
+    border-radius: 12px !important;
+    display: block;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.sidebar-nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+    color: #ffffff !important;
+    transform: translateX(6px);
+}
+
+/* --- F. Active Article Indicator --- */
+.sidebar-nav ul li.active > a {
+    color: var(--theme-color) !important;
+    font-weight: 700 !important;
+    background: linear-gradient(90deg, rgba(16, 185, 129, 0.12) 0%, transparent 100%) !important;
+    border-right: none !important;
+}
+
+.sidebar-nav ul li.active > a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 15%;
+    height: 70%;
+    width: 4px;
+    background: var(--theme-color);
+    border-radius: 0 4px 4px 0;
+    box-shadow: 0 0 14px var(--theme-color);
+}
+
+/* --- G. Collapse Indicator Arrows --- */
+.sidebar-nav li.collapse > a::before,
+.sidebar-nav li.collapse > a::after,
+.sidebar-nav li.collapse::before,
+.sidebar-nav li.collapse::after {
+    transform: scale(1.2) !important;
+    margin-right: 14px !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    transition: all 0.3s ease !important;
+}
+
+.sidebar-nav li.collapse:hover::before,
+.sidebar-nav li.collapse:hover::after {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* ====== 3. Main Content Area ====== */
+/* Clip horizontal overflow without creating a scroll container so body does not hijack window scroll coordinates */
+html,
+body {
+    overflow-x: clip;
+}
+
+/* Prevent body.viewer-open (overflow: hidden) under html[overflow-x: clip] from collapsing document height and resetting scrollY */
+html:has(> body.viewer-open) {
+    overflow: hidden !important;
+}
+
+body.viewer-open {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+}
+
+main {
+    padding-bottom: 80px !important;
+}
+
+.content {
+    padding-top: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+}
+
+.markdown-section {
+    background: var(--bg-card) !important;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    border-radius: 16px !important;
+    padding: 60px 80px;
+    max-width: 900px;
+    width: 100%;
+    color: var(--text-main);
+    margin-bottom: 60px !important;
+    box-sizing: border-box;
+}
+
+.markdown-section > * {
+    max-width: 100%;
+}
+
+/* ========================================= */
+/* ====== 4. Markdown Semantic Typography ====== */
+/* ========================================= */
+
+/* --- Blockquote --- */
+.markdown-section blockquote {
+    border-left: 4px solid var(--theme-color) !important;
+    background: linear-gradient(120deg, rgba(16, 185, 129, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%) !important;
+    color: #e4e4e7 !important;
+    padding: 20px 24px !important;
+    border-radius: 6px 16px 16px 6px !important;
+    box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.05), 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+    margin: 2.5em 0 !important;
+}
+
+.markdown-section blockquote > *:first-child {
+    margin-top: 0 !important;
+}
+
+.markdown-section blockquote > *:last-child {
+    margin-bottom: 0 !important;
+}
+
+.markdown-section blockquote p {
+    margin: 0.6em 0 !important;
+    color: #a1a1aa !important;
+}
+
+.markdown-section blockquote p:empty {
+    display: none !important;
+}
+
+.markdown-section blockquote blockquote {
+    margin: 0.8em 0 !important;
+}
+
+/* --- Text Selection Highlight --- */
+::selection {
+    background: rgba(16, 185, 129, 0.3) !important;
+    color: #ffffff !important;
+    text-shadow: none !important;
+}
+
+::-moz-selection {
+    background: rgba(16, 185, 129, 0.3) !important;
+    color: #ffffff !important;
+}
+
+/* --- Images --- */
+.markdown-section img {
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    display: block;
+    margin: 2.5em auto;
+    max-width: 100%;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+.markdown-section img:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6);
+}
+
+.markdown-section h1, .markdown-section h2, .markdown-section h3,
+.markdown-section h4, .markdown-section h5, .markdown-section h6 {
+    color: var(--text-title);
+    font-family: 'Noto Serif SC', serif !important;
+    font-weight: 600;
+    margin-top: 2em;
+    margin-bottom: 1em;
+}
+
+/* Override vue.css .anchor span (#34495e) and .markdown-section a so headings inherit theme colors */
+.markdown-section :is(h1, h2, h3, h4, h5, h6) > a.anchor,
+.markdown-section :is(h1, h2, h3, h4, h5, h6) > a.anchor > span {
+    color: inherit !important;
+}
+
+.markdown-section h1:first-of-type {
+    font-size: 40px !important;
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 50px;
+    margin-top: 0;
+    background: linear-gradient(135deg, #10b981, #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    border-bottom: none !important;
+}
+
+/* Scope h1 gradient text-clipping to text spans only so emojis keep native colors */
+.markdown-section h1:first-of-type.has-heading-emoji {
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: initial !important;
+}
+
+.markdown-section h1:first-of-type.has-heading-emoji .tk-h1-text {
+    background: linear-gradient(135deg, #10b981, #3b82f6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Force native system color emoji fonts inside headings so serif web fonts do not override emojis */
+.markdown-section :is(h1, h2, h3, h4, h5, h6) .tk-heading-emoji {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji", sans-serif !important;
+    font-weight: 400;
+    font-style: normal;
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important;
+}
+
+.markdown-section h2 {
+    color: #f4f4f5 !important;
+    border-bottom: none !important;
+    padding-bottom: 0;
+}
+
+.markdown-section h3 {
+    color: #10b981 !important;
+}
+
+.markdown-section h4 {
+    color: #a78bfa !important;
+}
+
+.markdown-section p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text-main);
+}
+
+.markdown-section strong {
+    color: #fb923c !important;
+    font-weight: 700;
+}
+
+.markdown-section em {
+    color: #f472b6 !important;
+    font-style: italic;
+}
+
+.markdown-section del {
+    color: #71717a !important;
+}
+
+.markdown-section hr {
+    border: none !important;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, #3f3f46 18%, rgba(16, 185, 129, 0.55) 50%, #3f3f46 82%, transparent 100%);
+    margin: 2.5em 0;
+}
+
+/* --- Links (single bottom-border hover) --- */
+.markdown-section a {
+    color: var(--theme-color) !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.markdown-section a:hover {
+    text-decoration: none !important;
+    border-bottom-color: var(--theme-color) !important;
+}
+
+.markdown-section ul {
+    padding-left: 1.5rem;
+}
+
+.markdown-section ul > li,
+.markdown-section ol > li {
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+.markdown-section ul > li::marker {
+    color: #10b981;
+    font-weight: bold;
+}
+
+.markdown-section ol > li::marker {
+    color: #fb923c;
+    font-weight: bold;
+}
+
+.markdown-section code {
+    background-color: rgba(63, 63, 70, 0.55) !important;
+    color: #fca5a5 !important;
+    margin: 0 1px;
+    padding: 0.12em 0.4em;
+    border-radius: 5px;
+    font-size: 0.875em !important;
+    line-height: 1.95;
+    font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.markdown-section :is(h1, h2, h3, h4, h5, h6, .mermaid-diagram) code {
+    line-height: inherit;
+}
+
+/* ====== Code Blocks & IDE-Grade Semantic Highlighting ====== */
+.markdown-section pre {
+    position: relative;
+    background-color: #0d0d0f !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    margin: 24px 0;
+    white-space: pre-wrap !important;
+    word-break: break-all !important;
+    overflow-x: hidden !important;
+}
+
+.markdown-section pre code {
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #e4e4e7 !important;
+    font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+    -webkit-box-decoration-break: slice;
+    box-decoration-break: slice;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-all !important;
+}
+
+/* 1. Comments: soft olive green */
+.markdown-section pre .token.comment,
+.markdown-section pre .token.prolog,
+.markdown-section pre .token.doctype {
+    color: #6a9955 !important;
+    font-style: italic;
+}
+
+/* 2. Declaration keywords (class/public/static/func/def/struct): classic blue */
+.markdown-section pre .token.keyword,
+.markdown-section pre .token.tag {
+    color: #569cd6 !important;
+    font-weight: 600;
+}
+
+/* 3. Control-flow keywords (if/else/for/while/return/switch/break) & directives: violet pink */
+.markdown-section pre .token.token-control,
+.markdown-section pre .token.control,
+.markdown-section pre .token.directive,
+.markdown-section pre .token.directive-hash,
+.markdown-section pre .token.macro,
+.markdown-section pre .token.important,
+.markdown-section pre .token.atrule {
+    color: #c586c0 !important;
+    font-weight: 600;
+}
+
+/* 4. Data types & class names (int/void/char/double/String/List): teal */
+.markdown-section pre .token.token-type,
+.markdown-section pre .token.class-name,
+.markdown-section pre .token.builtin,
+.markdown-section pre .token.type-definition {
+    color: #4ec9b0 !important;
+    font-weight: 600;
+}
+
+/* 5. Functions, method calls, annotations & decorators: warm yellow */
+.markdown-section pre .token.function,
+.markdown-section pre .token.method,
+.markdown-section pre .token.annotation,
+.markdown-section pre .token.decorator {
+    color: #dcdcaa !important;
+}
+
+/* 6. Strings & characters: warm coral */
+.markdown-section pre .token.string,
+.markdown-section pre .token.char,
+.markdown-section pre .token.attr-value {
+    color: #ce9178 !important;
+}
+
+/* 7. Numbers, booleans & constants: pale green and amber */
+.markdown-section pre .token.number {
+    color: #b5cea8 !important;
+}
+
+.markdown-section pre .token.boolean,
+.markdown-section pre .token.constant,
+.markdown-section pre .token.null {
+    color: #fb923c !important;
+    font-weight: 600;
+}
+
+/* 8. Operators, attributes & punctuation */
+.markdown-section pre .token.operator,
+.markdown-section pre .token.attr-name {
+    color: #38bdf8 !important;
+    background: transparent !important;
+}
+
+.markdown-section pre .token.punctuation {
+    color: #a1a1aa !important;
+    background: transparent !important;
+}
+
+/* ========================================= */
+/* ====== 5. Responsive Tables ====== */
+/* ========================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 30px 0;
+    border-radius: 8px;
+}
+
+.markdown-section table {
+    width: 100%;
+    display: table !important;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    min-width: 600px;
+}
+
+.markdown-section table th, .markdown-section table td {
+    padding: 14px 20px;
+    line-height: 1.75;
+    color: #d4d4d8 !important;
+    border-bottom: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    transition: background-color 0.2s ease, color 0.2s ease;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.markdown-section table th:last-child,
+.markdown-section table td:last-child {
+    border-right: none;
+}
+
+.markdown-section table th {
+    background-color: #27272a;
+    color: #f4f4f5 !important;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.markdown-section table tr:nth-child(even) td {
+    background-color: #1f1f22;
+}
+
+.markdown-section table tr:nth-child(odd) td {
+    background-color: transparent;
+}
+
+.markdown-section table tr:hover td {
+    background-color: #27272a !important;
+    color: #e4e4e7 !important;
+}
+
+.markdown-section table tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================= */
+/* ====== 6. Floating Sidebar & Theme Toggle ====== */
+/* ========================================= */
+
+.sidebar-toggle {
+    display: flex !important;
+    background: rgba(35, 35, 38, 0.6) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 50% !important;
+    width: 52px !important;
+    height: 52px !important;
+    bottom: 30px !important;
+    right: 30px !important;
+    left: auto !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    align-items: center !important;
+    z-index: 9999 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+    transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1), background 0.2s ease !important;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.sidebar-toggle:active {
+    transform: scale(0.85) !important;
+    background: rgba(55, 55, 60, 0.8) !important;
+}
+
+.sidebar-toggle span {
+    display: none !important;
+}
+
+.sidebar-toggle::after {
+    content: '' !important;
+    display: block !important;
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    background: rgba(113, 113, 122, 0.8) !important;
+    box-shadow: 0 0 8px rgba(113, 113, 122, 0.15) !important;
+    transition: background 0.2s ease !important;
+}
+
+.sidebar-toggle:hover::after {
+    background: rgba(161, 161, 170, 0.95) !important;
+}
+
+/* Long-press pulse halo while charging theme switch */
+.sidebar-toggle.long-pressing {
+    transform: scale(0.88) !important;
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.4), 0 0 24px var(--theme-color) !important;
+}
+
+.sidebar-toggle.long-pressing::after {
+    background: var(--theme-color) !important;
+}
+
+/* ========================================= */
+/* ====== 7. Mobile Responsive Overrides ====== */
+/* ========================================= */
+@media screen and (max-width: 768px) {
+    .sidebar {
+        padding-top: 20px;
+    }
+
+    .content {
+        padding-top: 20px;
+    }
+
+    .markdown-section {
+        padding: 30px 24px !important;
+        border-radius: 0 !important;
+        box-shadow: none;
+        border: none;
+        border-top: 1px solid var(--border-color);
+        background: transparent !important;
+    }
+
+    .sidebar-toggle {
+        width: 48px !important;
+        height: 48px !important;
+        bottom: 24px !important;
+        right: 20px !important;
+    }
+
+    .sidebar-toggle::after {
+        width: 20px !important;
+        height: 20px !important;
+    }
+}
+
+/* ========================================= */
+/* ====== 8. Code Block Copy Button ====== */
+/* ========================================= */
+
+.docsify-copy-code-button {
+    background: rgba(39, 39, 42, 0.8) !important;
+    color: #a1a1aa !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 8px !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+    font-family: inherit !important;
+    font-weight: 500 !important;
+    backdrop-filter: blur(4px) !important;
+    right: 10px !important;
+    top: 10px !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+}
+
+.docsify-copy-code-button:hover {
+    background: rgba(63, 63, 70, 0.9) !important;
+    color: #f4f4f5 !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.docsify-copy-code-button.success {
+    background: rgba(16, 185, 129, 0.2) !important;
+    color: #10b981 !important;
+    border-color: rgba(16, 185, 129, 0.5) !important;
+}
+
+.docsify-copy-code-button span {
+    display: none !important;
+}
+
+.docsify-copy-code-button::before {
+    content: "Copy";
+}
+
+.docsify-copy-code-button.success::before {
+    content: "Copied!";
+}
+
+/* ========================================= */
+/* ====== 9. Desktop Sidebar Width & Accordion Transitions ====== */
+/* ========================================= */
+
+@media screen and (min-width: 769px) {
+    .sidebar {
+        width: 350px !important;
+        transition: transform 0.3s ease !important;
+    }
+
+    .content {
+        left: 350px !important;
+        transition: left 0.3s ease !important;
+    }
+
+    body.close .sidebar {
+        transform: translateX(-350px) !important;
+    }
+
+    body.close .content {
+        left: 0 !important;
+    }
+
+    body .sidebar-toggle {
+        display: flex !important;
+    }
+}
+
+.sidebar-nav li > a::before,
+.sidebar-nav li > a::after {
+    transition: transform 0.3s ease !important;
+}
+
+/* Accordion visibility rules (replaces docsify-sidebar-collapse injected styles) */
+.sidebar-nav > ul > li ul,
+.app-sub-sidebar {
+    display: none;
+}
+
+.sidebar-nav li.open > ul:not(.app-sub-sidebar),
+.app-sub-sidebar.open,
+.active + ul.app-sub-sidebar {
+    display: block;
+}
+
+.sidebar-nav li > ul {
+    animation: fadeSlideDown 0.35s ease-out forwards;
+}
+
+@keyframes fadeSlideDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================= */
+/* ====== 10. Scroll Reveal Animation ====== */
+/* ========================================= */
+
+.markdown-section > p,
+.markdown-section > h2,
+.markdown-section > h3,
+.markdown-section > h4,
+.markdown-section > pre,
+.markdown-section > blockquote,
+.markdown-section > ul,
+.markdown-section > ol,
+.markdown-section > img,
+.markdown-section > .table-wrapper {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.markdown-section > .reveal-visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+.markdown-section h1:first-of-type {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media print {
+    .markdown-section > * {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+/* ========================================= */
+/* ====== 11. Viewer.js Image Lightbox Theme ====== */
+/* ========================================= */
+.viewer-backdrop {
+    background-color: rgba(9, 9, 11, 0.85) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+}
+
+.viewer-toolbar > li {
+    background-color: rgba(39, 39, 42, 0.7) !important;
+    transition: background-color 0.3s ease;
+}
+
+.viewer-toolbar > li:hover {
+    background-color: var(--theme-color) !important;
+}
+
+/* Client-side folder password gate overlay (hidden by default) */
+#auth-screen {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    background-color: var(--bg-body);
+    z-index: 999999;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.auth-title {
+    color: var(--theme-color);
+    font-family: 'Noto Serif SC', serif;
+    letter-spacing: 2px;
+    margin-top: 0;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.auth-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.auth-form {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 320px;
+    box-sizing: border-box;
+}
+
+.auth-input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-main);
+    outline: none;
+    text-align: center;
+    font-family: inherit;
+    font-size: 16px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+.auth-input:focus {
+    border-color: var(--theme-color);
+}
+
+.auth-btn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: none;
+    background: var(--theme-color);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    white-space: nowrap;
+    transition: transform 0.2s, background 0.2s, filter 0.2s;
+}
+
+.auth-btn:active {
+    transform: scale(0.95);
+    filter: brightness(0.88);
+}
+
+#auth-error {
+    color: #ef4444;
+    font-size: 13px;
+    margin-top: 16px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    height: 20px;
+}
+
+/* ========================================= */
+/* ====== 12. CRT Power-Off / Reboot Animation ====== */
+/* ========================================= */
+
+.crt-turn-off {
+    animation: crt-off 0.4s cubic-bezier(0.23, 1, 0.32, 1) forwards !important;
+}
+
+.crt-turn-on {
+    animation: crt-on 0.5s cubic-bezier(0.23, 1, 0.32, 1) forwards !important;
+}
+
+@keyframes crt-off {
+    0% {
+        transform: scale(1, 1);
+        opacity: 1;
+        filter: brightness(1);
+    }
+    40% {
+        transform: scale(1, 0.005);
+        opacity: 1;
+        filter: brightness(3);
+    }
+    70% {
+        transform: scale(0.001, 0.005);
+        opacity: 0;
+        filter: brightness(3);
+    }
+    100% {
+        transform: scale(0, 0);
+        opacity: 0;
+        filter: brightness(1);
+    }
+}
+
+@keyframes crt-on {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0;
+        filter: brightness(1);
+    }
+    30% {
+        transform: scale(0.001, 0.005);
+        opacity: 0;
+        filter: brightness(3);
+    }
+    60% {
+        transform: scale(1, 0.005);
+        opacity: 1;
+        filter: brightness(3);
+    }
+    100% {
+        transform: scale(1, 1);
+        opacity: 1;
+        filter: brightness(1);
+    }
+}
+
+/* ========================================= */
+/* ====== 13. Sidebar Full-Text Search Box ====== */
+/* ========================================= */
+.sidebar .search {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+    padding: 15px 20px;
+    margin-top: 10px;
+}
+
+.sidebar .search .input-wrap {
+    display: flex;
+    align-items: center;
+}
+
+.sidebar .search input {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    color: var(--text-main) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    padding: 10px 15px !important;
+    font-size: 14px;
+    font-family: inherit !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    outline: none;
+    width: 100%;
+}
+
+.sidebar .search input:focus {
+    border-color: var(--theme-color) !important;
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.3) !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.sidebar .search .clear-button {
+    background: transparent !important;
+    fill: var(--text-muted) !important;
+}
+
+.sidebar .search .clear-button:hover {
+    fill: var(--theme-color) !important;
+}
+
+.sidebar .search .results-panel {
+    border-top: none !important;
+}
+
+.sidebar .search .matching-post {
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 12px 0 !important;
+    transition: all 0.3s ease;
+}
+
+.sidebar .search .matching-post:hover {
+    transform: translateX(4px);
+}
+
+.sidebar .search h2 {
+    color: var(--text-title) !important;
+    font-size: 16px !important;
+    border: none !important;
+    margin: 0 0 8px 0 !important;
+}
+
+.sidebar .search p {
+    color: var(--text-muted) !important;
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+}
+
+.sidebar .search em {
+    color: var(--theme-color) !important;
+    font-weight: 700;
+    font-style: normal;
+    background: rgba(16, 185, 129, 0.15) !important;
+    padding: 0 4px;
+    border-radius: 4px;
+}

@@ -19,7 +19,7 @@ const config = fs.existsSync(configPath) ? require(configPath) : {};
 
 const targetDir = normalizeRelDir(config.contentDir || 'posts');
 const outputFile = '_sidebar.md';
-const versionFile = path.join('js', 'search-version.js');
+const versionFile = path.join('assets', 'js', 'search-version.js');
 const homeLabel = config.homeLabel || 'Home';
 const homeFile = config.homeFile || 'README.md';
 
@@ -80,4 +80,4 @@ const searchVersion = buildSearchVersion(hashEntries);
 fs.writeFileSync(outputFile, sidebarContent, 'utf-8');
 fs.mkdirSync(path.dirname(versionFile), { recursive: true });
 fs.writeFileSync(versionFile, `window.__SEARCH_VERSION__ = ${JSON.stringify(searchVersion)};\n`, 'utf-8');
-console.log(`[KuaiBlog] Updated ${outputFile} and js/search-version.js (fingerprint: ${searchVersion}, files: ${hashEntries.length}).`);
+console.log(`[KuaiBlog] Updated ${outputFile} and assets/js/search-version.js (fingerprint: ${searchVersion}, files: ${hashEntries.length}).`);

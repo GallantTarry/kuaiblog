@@ -87,7 +87,7 @@ export interface BuildResult {
 /** Load `kuaiblog.config.js` from the given directory (returns `{}` if absent). */
 export function loadConfig(cwd?: string): KuaiBlogConfig;
 
-/** Scan `contentDir` and regenerate `_sidebar.md` and `js/search-version.js`. */
+/** Scan `contentDir` and regenerate `_sidebar.md` and `assets/js/search-version.js` (falls back to legacy `js/search-version.js` if detected). */
 export function buildSidebar(cwd?: string): SidebarBuildResult;
 
 /** Scan `contentDir` and regenerate the RSS 2.0 `feed.xml` feed. */

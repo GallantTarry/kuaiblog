@@ -2,14 +2,14 @@ English | [简体中文](README.zh-CN.md)
 
 # KuaiBlog
 
-**KuaiBlog** (`kuaiblog`) is a zero-bundler Docsify Markdown blog and knowledge-base engine that transforms a plain folder of `.md` articles into a full-featured static site — ready to host on GitHub Pages, Cloudflare Pages, Netlify, or any static file server.
+**KuaiBlog** (`kuaiblog`) is a zero-bundler, 100% offline Docsify Markdown blog and knowledge-base engine that transforms a plain folder of `.md` articles into a full-featured static site — ready to host on GitHub Pages, Cloudflare Pages, Netlify, or any static file server.
 
 ### Key Highlights
-- **Zero Build Step & Offline-Ready**: No Webpack/Vite bundler required. Bundles Docsify v4, MathJax, Mermaid 12.2.0, Chart.js, D3.js v7, Spectral.js, APlayer, DPlayer, and Viewer.js locally out of the box.
-- **Dual Visual Themes**: Seamlessly toggle between **Geek Dark** (emerald & zinc glassmorphism) and **Pastel Light** (aurora gradient) via a 500ms long-press on the bottom-right floating button.
-- **Rich Technical & Media Writing**: IDE-grade Prism token highlighting, LaTeX math (including AI double-backslash auto-fix), Mermaid diagrams, `<tukuai-audio>` / `<tukuai-player>` Web Components with automatic route-leave cleanup, and Viewer.js image lightbox.
-- **Automatic Indexing & Cache Invalidation**: Deterministic `_sidebar.md` generation, SHA-256 search cache fingerprinting (`js/search-version.js`), and RSS 2.0 (`feed.xml`) with Git first-commit timestamps.
-- **CLI + Programmatic API with TypeScript Types**: Ships with `npx kuaiblog` commands, a Windows double-click `.bat` helper, and full TypeScript declarations (`lib/index.d.ts`).
+- **Zero Build Step & 100% Offline-Ready**: No Webpack/Vite bundler and zero external font CDNs. Bundles Docsify v4, MathJax, Mermaid 12.2.0, Chart.js, D3.js v7, Spectral.js, APlayer, DPlayer, Viewer.js, and local `.woff2` web fonts (`Noto Serif SC`, `Cinzel Decorative`, `JetBrains Mono`, `Playfair Display`) under `assets/`.
+- **Unified Dual Themes & Native Typography**: Seamlessly toggle between **Geek Dark** (emerald & zinc glassmorphism) and **Pastel Light** (aurora gradient) via a 500ms long-press on the bottom-right floating button. Body prose uses each device's native system font (`--font-sans`) consistently across both themes, while headings preserve native color Emojis.
+- **Flicker-Free Accordion Sidebar & Smooth Rendering**: Reuses `.sidebar-nav` DOM across route transitions so only the article pane refreshes without sidebar flicker, keeps accordion folder state with scroll-height compensation, and uses `requestAnimationFrame` / `requestIdleCallback` scheduling for smooth navigation.
+- **Rich Technical & Media Writing**: IDE-grade Prism token highlighting (without double-highlighting), LaTeX math (with AI double-backslash auto-fix), table-safe CJK bolding repair, Mermaid diagrams, `<tukuai-audio>` / `<tukuai-player>` Web Components with automatic `---` divider isolation and route-leave cleanup, and Viewer.js image lightbox.
+- **Automatic Indexing, Cache Invalidation & CLI/API**: Deterministic `_sidebar.md` generation, SHA-256 search cache fingerprinting (`assets/js/search-version.js`, with legacy `js/search-version.js` fallback), RSS 2.0 (`feed.xml`) with Git first-commit timestamps, Windows `.bat` helper, and full TypeScript declarations (`lib/index.d.ts`).
 
 ---
 
@@ -36,7 +36,7 @@ Whenever you add, rename, or delete Markdown files, run:
 npx kuaiblog build
 ```
 
-This regenerates `_sidebar.md`, `js/search-version.js`, and `feed.xml`.
+This regenerates `_sidebar.md`, `assets/js/search-version.js`, and `feed.xml`.
 
 ### 4. Local Preview Server
 
@@ -64,7 +64,7 @@ const server = serve('./my-blog', 3000);
 
 ## Windows One-Click Sidebar Refresh (`.bat` Guide)
 
-On Windows, you do not need to open a terminal and type commands every time you add or rename an article. You can use a `.bat` batch file to refresh `_sidebar.md`, `js/search-version.js`, and `feed.xml` with a single double-click.
+On Windows, you do not need to open a terminal and type commands every time you add or rename an article. You can use a `.bat` batch file to refresh `_sidebar.md`, `assets/js/search-version.js`, and `feed.xml` with a single double-click.
 
 ### 1. Built-In `refresh_sidebar.bat`
 
@@ -102,7 +102,7 @@ pause >nul
 - `@echo off`: Hides raw command echoes so the console output stays clean.
 - `chcp 65001 >nul`: Switches the Windows command prompt code page to UTF-8 so Unicode symbols and non-ASCII folder names print cleanly.
 - `cd /d "%~dp0"`: Automatically changes the working directory to the exact folder where the `.bat` file resides (even if launched via a Desktop shortcut or across drive letters).
-- `node build_sidebar.js`: Scans your `contentDir` folder, URL-encodes all file paths into `_sidebar.md`, and updates the SHA-256 search cache fingerprint in `js/search-version.js`.
+- `node build_sidebar.js`: Scans your `contentDir` folder, URL-encodes all file paths into `_sidebar.md`, and updates the SHA-256 search cache fingerprint in `assets/js/search-version.js`.
 - `node build_feed.js`: Regenerates the RSS 2.0 `feed.xml` file from your latest articles.
 - `pause >nul`: Keeps the console window open after completion so you can verify the article count before pressing any key to exit.
 
@@ -193,7 +193,7 @@ All site settings live in `kuaiblog.config.js` at the root of your blog. It uses
 ## Built-In Features & Recommended Markdown Syntax
 
 ### 1. Video Player (`<tukuai-player>`)
-Use the `<tukuai-player>` custom component in your Markdown articles (supports setting `title` for the built-in camera snapshot download filename):
+Use the `<tukuai-player>` custom component in your Markdown articles (supports setting `title` for the built-in camera snapshot download filename; adjacent `---` dividers are automatically isolated):
 
 ```html
 <tukuai-player url="media/videos/demo.mp4" title="demo"></tukuai-player>
@@ -224,8 +224,9 @@ Use standard Markdown image syntax (automatically enhanced with Viewer.js zoomab
 > - **HTML Custom Tags (`<tukuai-player>` / `<tukuai-audio>`)** resolve `url` and `cover` relative to the root `index.html`, so always start directly with `media/videos/demo.mp4` or `media/music/demo.mp3`.
 > - **Standard Markdown Images (`![...](...)`)** are resolved by Docsify relative to the **current `.md` article's subfolder depth**. For example, if your article is one level deep (`posts/my-post.md`), use `../media/diagram.jpg`; if it is two levels deep (`posts/category/my-post.md`), use `../../media/diagram.jpg`.
 
-### 4. Dual Themes, Math & Offline Visualization
-- **Dual Theme Long-Press Toggle**: Click the bottom-right floating circle button (`.sidebar-toggle`) to collapse/expand the sidebar; **long-press it for 500ms** to switch between **Geek Dark** and **Pastel Light** themes.
+### 4. Dual Themes, Offline Fonts, Math & Visualization
+- **Dual Theme Long-Press Toggle**: Click the bottom-right floating circle button (`.sidebar-toggle`) to collapse/expand the sidebar; **long-press it for 500ms** to switch between **Geek Dark** and **Pastel Light** themes (with first-paint theme sync to eliminate white/dark flash on reload).
+- **Zero-CDN Typography**: Body prose automatically adapts to each OS's native system font (`--font-sans`), while headings, decorative titles, and code blocks load locally bundled `.woff2` fonts (`assets/fonts/`) with native color Emoji preservation in headings.
 - **LaTeX Mathematics**: Supports `$...$`, `$$...$$`, `\(...\)`, `\[...\]`, and automatically normalizes double-escaped `\\(...\\)` / `\\[...\\]` copied from AI assistants (while safely skipping code blocks).
 - **Mermaid Diagrams & Data Visualization**: Bundled with offline Mermaid 12.2.0, Chart.js, D3.js v7, and Spectral.js.
 
@@ -237,14 +238,14 @@ Use standard Markdown image syntax (automatically enhanced with Viewer.js zoomab
 kuaiblog/
 ├── package.json                  # npm package manifest, CLI bin, and TypeScript exports
 ├── CHANGELOG.md                  # Release history
-├── THIRD-PARTY-LICENSES.md       # Licenses for bundled offline libraries
+├── THIRD-PARTY-LICENSES.md       # Licenses for bundled offline libraries and web fonts
 ├── bin/
 │   └── kuaiblog.js               # CLI entry point (init, build, serve)
 ├── lib/
 │   ├── index.js                  # Core Node.js implementation for scaffolding, building, and dev server
 │   └── index.d.ts                # TypeScript type definitions for the Node.js API & KuaiBlogConfig
 └── template/                     # Blog workspace template copied by `npx kuaiblog init`
-    ├── index.html                # Docsify runtime shell, dual-theme CSS variables, and plugin pipeline
+    ├── index.html                # Lean runtime shell (~163 lines) with inline first-paint theme sync
     ├── site.webmanifest          # PWA Web App Manifest with 192x192 and 512x512 icon declarations
     ├── favicon.ico               # Root multi-size browser icon for zero-404 `/favicon.ico` lookup
     ├── kuaiblog.config.js        # Unified UMD configuration shared by Node.js scripts and browser runtime
@@ -254,8 +255,10 @@ kuaiblog/
     ├── README.md                 # Default homepage featuring the interactive HELLO WORLD pioneer mosaic
     ├── posts/
     │   └── Getting-Started.md    # Starter Markdown article demonstrating syntax, math, diagrams, and media tags
-    ├── css/                      # Local stylesheets (home, vue, prism-vsc-dark-plus, APlayer, DPlayer, Viewer, Mermaid)
-    ├── js/                       # Local engines (Docsify 4, MathJax, Mermaid 12, Chart.js, D3 v7, Spectral, Web Components)
+    ├── assets/                   # Unified static runtime assets (zero external CDN required)
+    │   ├── css/                  # Modular stylesheets (theme-dark, theme-light, fonts, home, vue, prism, media, mermaid)
+    │   ├── js/                   # Modular runtimes (site-auth, docsify-setup, site-interactions) & offline libraries
+    │   └── fonts/                # Locally bundled .woff2 fonts (Noto Serif SC, Cinzel Decorative, JetBrains Mono, Playfair Display)
     ├── favicon/                  # Default site icons and OpenGraph cover assets
     └── media/
         └── hw-cell.svg           # Grid cell vector asset for the homepage HELLO WORLD mosaic
@@ -277,24 +280,26 @@ flowchart TD
         SB["build_sidebar.js (Sorted Scanner + encodeURIComponent)"]
         FD["build_feed.js (git log First-Commit Timestamp + Summary Extractor)"]
         OUT_SB["_sidebar.md (Docsify Navigation Tree)"]
-        OUT_VER["js/search-version.js (12-char SHA-256 Content Fingerprint)"]
+        OUT_VER["assets/js/search-version.js (12-char SHA-256 Content Fingerprint)"]
         OUT_RSS["feed.xml (RSS 2.0 Atom Feed)"]
     end
 
-    subgraph RuntimeLayer["3. Browser Client Runtime (index.html)"]
+    subgraph RuntimeLayer["3. Modular Browser Runtime (index.html + assets/)"]
+        THEME["First-Paint Theme Sync + Local Fonts (assets/css/theme-dark, theme-light, fonts)"]
         VER_CHK["Search Cache Validator (localStorage docsify.search.* Purge)"]
-        DOC["Docsify v4 Router + Root Sidebar Alias + Hook Pipeline"]
-        PRE["Markdown Preprocessor (Code-Safe LaTeX + CJK Bold Fix + Media Shortcodes)"]
-        RENDER["DOM Enhancement (Prism Token Subdivision + Viewer.js + IntersectionObserver)"]
+        DOC["assets/js/docsify-setup.js (Docsify v4 + No-Refresh Accordion Sidebar)"]
+        PRE["Markdown Preprocessor (Code-Safe LaTeX + Media Isolation + Table-Safe CJK Bold)"]
+        RENDER["DOM Enhancer (Heading Color Emoji + Prism Guard + rAF Reveal + Idle Viewer.js)"]
         WC["Custom Web Components (tukuai-audio APlayer + tukuai-player DPlayer)"]
-        UI["Interactive Shell (500ms Long-Press Theme Toggle + Folder Auth Gate + CRT Reboot)"]
+        UI["site-auth.js + site-interactions.js (Folder Lock + 500ms Theme Toggle + CRT Reboot)"]
     end
 
     CFG -->|"require() in Node.js"| CLI
     CFG -->|"require() in Node.js"| SB
     CFG -->|"require() in Node.js"| FD
-    CFG -->|"<script> sets window.$kuaiblog"| UI
-    CFG -->|"<script> sets window.$kuaiblog"| DOC
+    CFG -->|"script tag sets window.$kuaiblog"| THEME
+    CFG -->|"script tag sets window.$kuaiblog"| UI
+    CFG -->|"script tag sets window.$kuaiblog"| DOC
 
     MD -->|"fs.readdirSync + fs.readFileSync"| SB
     MD -->|"git log --relative --format=@@%aI + fs.statSync"| FD
@@ -305,11 +310,11 @@ flowchart TD
     FD -->|"XML-escaped items"| OUT_RSS
 
     OUT_VER -->|"window.__SEARCH_VERSION__"| VER_CHK
-    OUT_SB -->|"Hash route fetch"| DOC
+    OUT_SB -->|"Hash route fetch + DOM reuse"| DOC
     VER_CHK -->|"Auto-clear stale index"| DOC
     DOC -->|"hook.beforeEach"| PRE
     PRE -->|"Transformed Markdown"| RENDER
-    PRE -->|"@audio / @video tags"| WC
+    PRE -->|"Isolated media tags"| WC
     RENDER -->|"Hydrated article DOM"| UI
 ```
 
@@ -317,15 +322,15 @@ flowchart TD
 
 | Stage | Data Flow (From -> To) | Core Technologies | What It Accomplishes |
 | :--- | :--- | :--- | :--- |
-| **1. Workspace Scaffolding & Config** | `template/*` -> User blog directory + `kuaiblog.config.js` | Node.js `fs.copyFileSync`, UMD module export (`module.exports` / `window.$kuaiblog`), TypeScript `.d.ts` | Initializes a self-contained static blog workspace where Node.js build scripts and the browser runtime share a single config file without bundlers. |
-| **2. Sidebar & Search Fingerprint Generation** | `posts/**/*.md` + `README.md` -> `_sidebar.md` + `js/search-version.js` | Deterministic sorted traversal, empty-folder pruning, per-segment `encodeURIComponent`, `crypto.createHash('sha256')` | Generates a nested Markdown sidebar supporting spaces, emojis, and CJK paths, and computes a deterministic 12-character SHA-256 fingerprint of all article contents. |
+| **1. Workspace Scaffolding & Config** | `template/*` -> User blog directory + `kuaiblog.config.js` | Node.js `fs.copyFileSync`, UMD module export (`module.exports` / `window.$kuaiblog`), TypeScript `.d.ts` | Initializes a self-contained static blog workspace with unified `assets/{css,js,fonts}` where Node.js build scripts and the browser runtime share a single config file without bundlers. |
+| **2. Sidebar & Search Fingerprint Generation** | `posts/**/*.md` + `README.md` -> `_sidebar.md` + `assets/js/search-version.js` | Deterministic sorted traversal, empty-folder pruning, per-segment `encodeURIComponent`, `crypto.createHash('sha256')` | Generates a nested Markdown sidebar supporting spaces, emojis, and CJK paths, and computes a deterministic 12-character SHA-256 fingerprint (with automatic legacy `js/search-version.js` fallback). |
 | **3. RSS 2.0 Feed Construction** | `posts/**/*.md` + `.git` history -> `feed.xml` | `child_process.execFileSync('git')` (`--relative`), paragraph summarizer, XML entity escaping, `CNAME` auto-detection | Extracts each post's H1 title, first-commit timestamp (with `mtime` fallback), subdirectory category, and plain-text summary while excluding private directories. |
-| **4. Search Cache & Route Aliasing** | `js/search-version.js` + `_sidebar.md` -> Browser `localStorage` & Router | `window.__SEARCH_VERSION__`, `localStorage` prefix scanning (`docsify.search.*`), Docsify `alias` (`/.*/_sidebar.md` -> `/_sidebar.md`) | Purges stale Docsify full-text search indexes automatically when content hashes change, and routes nested folder navigation to the root `_sidebar.md` without 404 requests. |
-| **5. Markdown Preprocessing & Media Hydration** | Raw `.md` response -> Docsify `hook.beforeEach` -> Custom Elements | Code-block-protected regex pipeline, Web Components (`<tukuai-audio>`, `<tukuai-player>`), APlayer, DPlayer, `navigator.mediaSession` | Normalizes double-escaped LaTeX (`\\[...\\]`, `\\(...\\)`), fixes CJK punctuation bolding edge cases without corrupting code fences, and mounts media players with automatic `disconnectedCallback()` teardown. |
-| **6. Post-Render DOM & Theme Engine** | Rendered `.markdown-section` -> `hook.doneEach` -> Interactive UI | Prism.js token classification (`token-type`, `token-control`), MathJax (`tex-mml-svg.js`), Mermaid 12.2.0, Viewer.js, `IntersectionObserver`, Pointer Events | Applies IDE-grade syntax coloring, wraps responsive tables, binds image lightbox zoom, animates scroll reveal, enforces session-based folder password locks, and toggles Geek Dark / Pastel Light themes via a 500ms pointer long-press. |
+| **4. First-Paint Theme, Local Fonts & Sidebar Reuse** | `index.html` + `assets/css/fonts.css` + `_sidebar.md` -> Stable App Shell | Inline `localStorage` theme sync, 115 bundled `.woff2` files, `vm._renderSidebar` DOM reuse + memory-cached link table | Prevents reload flash, serves all web fonts offline with native system body typography (`--font-sans`), clears stale Docsify search caches, and keeps the accordion sidebar flicker-free across article switches. |
+| **5. Markdown Preprocessing & Media Hydration** | Raw `.md` response -> `hook.beforeEach` -> Custom Elements | Code-block placeholder pipeline, single-pass per-cell CJK bold matcher, blank-line media isolator, Web Components (`<tukuai-audio>`, `<tukuai-player>`), APlayer, DPlayer, `navigator.mediaSession` | Normalizes double-escaped LaTeX (`\\[...\\]`, `\\(...\\)`), prevents cross-cell bold corruption and `---` divider swallowing, and mounts media players with `_initTimer` and `disconnectedCallback()` teardown guards. |
+| **6. Post-Render DOM & Interactive Shell** | Rendered `.markdown-section` -> `hook.doneEach` -> Interactive UI | `TreeWalker` heading Emoji wrapper (`.tk-heading-emoji`), single-pass Prism token subdivision, `requestAnimationFrame` Scroll Reveal, `requestIdleCallback` Viewer.js, `site-auth.js`, `site-interactions.js` | Preserves native color emojis in headings, applies IDE-grade syntax coloring without re-highlighting compiled blocks, animates scroll reveal smoothly, wraps responsive tables, enforces folder password locks, and toggles themes via 500ms long-press. |
 
 ---
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Bundled third-party library licenses are listed in [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
+MIT — see [LICENSE](LICENSE). Bundled third-party library and web font licenses are listed in [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).

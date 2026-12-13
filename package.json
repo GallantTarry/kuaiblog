@@ -1,7 +1,7 @@
 {
   "name": "kuaiblog",
-  "version": "1.1.0",
-  "description": "A zero-build-step Docsify Markdown blog engine with Geek Dark & Pastel Light themes, IDE-grade syntax highlighting, MathJax, Mermaid 12, APlayer/DPlayer tags, and automatic search cache invalidation.",
+  "version": "1.2.0",
+  "description": "A zero-build-step, 100% offline Docsify Markdown blog engine with Geek Dark & Pastel Light themes, locally bundled web fonts, flicker-free accordion sidebar, IDE-grade syntax highlighting, MathJax, Mermaid 12, APlayer/DPlayer tags, and automatic search cache invalidation.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "exports": {
